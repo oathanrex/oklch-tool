@@ -8,7 +8,8 @@
     content="Generate accessible, consistent OKLCH color palettes and design tokens effortlessly. A free, professional color generator for modern web designers and developers.">
   <meta name="author" content="Oathan Rex">
   <meta name="theme-color" content="#09090b">
-  <title>OKLCH Color Palette Generator | Create Beautiful Design Tokens</title>
+  <link rel="canonical" href="https://oathanrex.github.io/chromatic-laboratory/">
+  <title>OKLCH Color Palette Generator | Merged into Chromatic Laboratory</title>
   <style>
     :root {
       color-scheme: dark;
@@ -1096,12 +1097,67 @@
       scrollbar-width: thin;
       scrollbar-color: var(--brd) transparent
     }
+
+    .redirect-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem 1rem;
+      padding: .875rem 1rem;
+      margin-bottom: 1.5rem;
+      border-radius: var(--r-lg);
+      border: 1px solid rgba(99, 102, 241, .45);
+      background: linear-gradient(135deg, rgba(99, 102, 241, .16), rgba(6, 182, 212, .1));
+    }
+
+    .redirect-banner[hidden] {
+      display: none;
+    }
+
+    .redirect-banner__text {
+      font-size: .875rem;
+      color: var(--tx2);
+      line-height: 1.45;
+    }
+
+    .redirect-banner__text strong {
+      color: var(--tx);
+    }
+
+    .redirect-banner__actions {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      flex-shrink: 0;
+    }
+
+    .redirect-banner__close {
+      padding: .35rem .55rem;
+      font-size: .875rem;
+      color: var(--tx2);
+      border-radius: var(--r-sm);
+    }
+
+    .redirect-banner__close:hover {
+      color: var(--tx);
+      background: var(--bg3);
+    }
   </style>
 </head>
 
 <body>
   <a href="#main" class="skip">Skip to main content</a>
   <div class="app">
+    <aside id="redirectBanner" class="redirect-banner" role="region" aria-label="Migration notice">
+      <p class="redirect-banner__text">
+        <strong>Moved &amp; Upgraded:</strong> OKLCH Tool has merged into <strong>Chromatic Laboratory</strong> — now featuring Tailwind v4 <code>@theme</code>, W3C Design Tokens JSON, Display-P3 Gamut Indicator, Semantic Scales &amp; Blend Modes.
+      </p>
+      <div class="redirect-banner__actions">
+        <a id="redirectCta" href="https://oathanrex.github.io/chromatic-laboratory/" class="btn btn--p">Open Chromatic Laboratory →</a>
+        <button type="button" id="redirectClose" class="redirect-banner__close" aria-label="Dismiss migration notice">✕</button>
+      </div>
+    </aside>
     <header class="hd">
       <div class="hd__b">
         <div class="hd__l" aria-hidden="true"></div>
@@ -1954,6 +2010,20 @@
         S.set({ scale: genScale(S.get('color')) });
         rPreview(); rInterp();
         setTimeout(runTests, 200);
+        const rBanner = document.getElementById('redirectBanner');
+        const rCta = document.getElementById('redirectCta');
+        const rClose = document.getElementById('redirectClose');
+        if (rCta) {
+          const updateRedirectUrl = () => {
+            const c = S.get('color') || DFLT;
+            rCta.href = `https://oathanrex.github.io/chromatic-laboratory/?l=${round(c.l, 3)}&c=${round(c.c, 3)}&h=${round(c.h, 1)}`;
+          };
+          updateRedirectUrl();
+          S.sub(updateRedirectUrl);
+        }
+        if (rClose && rBanner) {
+          rClose.addEventListener('click', () => { rBanner.hidden = true; });
+        }
         console.log('Ready')
       }
 
